@@ -8,7 +8,9 @@ NACL Inbound rule by default allows all traffic, also for outbound it also allow
 One thing to note about NACL is the rule numbers.
 This is a view of NACL:
 
-[img]
+![NACL First Rule](NACL_IMAGES/NACL_FIRSTRULE.png)
+
+***NACL(Network Access List) view***
 
 **The NACL reads the lowest rule number first and execute that rule, before reading the next lowest; so if there is a higher rule that defies that of a lower one, the higher rule is discarded, so the Lower rule is executed.**
 
@@ -18,17 +20,24 @@ Next we enter our browser on EC2 Instance page on AWS, we copy our Public IPv4 a
 python3 -m http.server <your-port-number>
 ```
 Then it display something like this:
-[Python web display]
 
+![Python Built-in Web](NACL_IMAGES/Python_builtin_web.png)
+
+***Python Built-in Web***
 # Let's play with rule number law
 Let's say we want to block our port number so it will not be able to access the EC2 Instance, and we want to deny it with our NACL, and we click edit inbound rule, and touch add new rule and in it we give it a rule number of 200, and deny it, see view:
 
-[test 1]
+![NACL Deny Test 1](NACL_IMAGES/NACL_DENY_TEST1.png)
+
+***NACL Rule number 1st***
 If you copy the link to the program in another tab, it still runs that is because the rule with the lowest rule number(NACL DEFAULT allow all) allows all traffic including our Port number and the rule number we used to deny the port number was a higher rule number, and remember NACL executes the lowest rule number and if the higher rule number defies it, the higher rule number is neglected, here.
 so if we try this, making the rule number of port 
 
-[test _2]
+![NACL Deny Test 2](NACL_IMAGES/NACL_DENY_TEST2.png)
 
+***NACL Rule number 1st***
 We'll see that the link will not open, so it works, so return things back to the way they were, click edit inbound rule and delete the rule 110, that denies the port, so the link will reshow:
 
-[image]
+![Python Built-in Web](NACL_IMAGES/Python_builtin_web.png)
+
+🥰🤗🥰   THANKS   🥰🤗🥰
