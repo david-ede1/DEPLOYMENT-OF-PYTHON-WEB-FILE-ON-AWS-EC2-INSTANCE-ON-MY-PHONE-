@@ -46,6 +46,6 @@ but because of the limitations of maybe my phone memory, Termux disconnect if I 
 ```bash
 nohup python3 -m http.server 8050 &
 ```
-so just by typing, let's imagine my IP address is 51.71.73.33, so if port 8050 was used, then that means if you type:
-http://51.71.73.33:8050 in a browser it will open the Pythons inbuilt web app, since that is what is running in my EC2 on Port 8050. Note this is just an example it is not the actual Ip address of my EC2.
+so just by typing, let's imagine my IP address is 51.71.X.X, so if port 8050 was used, then that means if you type:
+http://51.71.X.X:8050 in a browser it will open the Pythons inbuilt web app, since that is what is running in my EC2 on Port 8050. Note this is just an example it is not the actual Ip address of my EC2.
 BUT in order for this to work, there are some rules that must be in right place (Security Groups and NACL), that leads to the next Chapter.
