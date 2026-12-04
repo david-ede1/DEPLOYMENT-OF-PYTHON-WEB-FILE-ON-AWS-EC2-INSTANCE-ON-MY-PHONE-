@@ -1,7 +1,7 @@
 # CONNECTING TO MY EC2 INSTANCE
 So we will try to connect to the EC2 Instance we just created in Chapter 1.
 NOTE:*I didn't really want to take a lot of screenshots here because of safety of my pem key.*
-#
+
 
 ## Step 1: Setting of command Line Interface:
 I used Termux since I was connecting from a Phone,
@@ -14,19 +14,25 @@ I install ssh on my termux, most windows terminal already have ssh installed so 
 ``` bash
 pkg install openssh
 ```
-ssh will reject my key, I'd I use it directly from my android folder because android shared folder does not meet Linux file permission rule appropriately so I copy it to my termux home folder, it'll be able to access the key.
+ssh will reject my key, I'd I use it directly from my android folder because android shared folder does not meet Linux file permission rule appropriately so I copy it to my termux home folder, it'll be able to access the key. and then rewrite permissions since in this stance, key can only be accessed as executable only.
 ```bash
-cp ~/storage/downloads/<your-key>.pem ~/`
+cp ~/storage/downloads/<your-key>.pem ~/
+chmod 400 ~/<your-key>.pem
 ```
-`chmod 400 ~/<your-key>.pem`
 If you are using windows terminal, please ignore this first three parts.But type this part, this code is actually what connects to THE EC2 Server.
-`ssh -i ~/<your-key>.pem ubuntu@<public-ip>`
+```bash
+ssh -i ~/<your-key>.pem ubuntu@<public-ip>
+```
 replace <your-key> with your key name and same for the public IP with your EC2 IP address,
 But note that depending on the kind of OS you choose for your EC2 what you write after the key may not be Ubuntu:
 e.g, for debain 
-`ssh -i ~/<your-key>.pem admin@<public-ip>`
+```bash
+ssh -i ~/<your-key>.pem admin@<public-ip>
+```
 for Amazon Linux:
-`ssh -i ~/<your-key>.pem ec2-user@<public-ip>`
+```bash
+ssh -i ~/<your-key>.pem ec2-user@<public-ip>
+```
 then the rest step by step:
 ```bash
 sudo apt update
