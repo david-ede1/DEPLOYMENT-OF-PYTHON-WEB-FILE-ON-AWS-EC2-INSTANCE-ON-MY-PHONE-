@@ -5,8 +5,11 @@ NOTE:*I didn't really want to take a lot of screenshots here because of safety o
 
 ## Step 1: Setting of command Line Interface:
 I used Termux since I was connecting from a Phone,
-IMAGE
-and there is really not much difference if you are using different system OS, provided the OS of your EC2 is the same as my EC2 Instance(Ubuntu), but if not, there is still no problem, except that the code might change a little, for example to list file in Linux instance is 'ls' but Windows instance is 'dir'.
+
+![Termux Image](Termux_images/termux_img.png)
+
+
+There is really not much difference if you are using different system OS, provided the OS of your EC2 is the same as my EC2 Instance(Ubuntu), but if not, there is still no problem, except that the code might change a little, for example to list file in Linux instance is 'ls' but Windows instance is 'dir'.
 so My EC2 Instance is Ubuntu Linux, and I connect from my android using Termux, It's understood.
 
 ## Step 2: CONNECTING
@@ -44,5 +47,5 @@ but because of the limitations of maybe my phone memory, Termux disconnect if I 
 nohup python3 -m http.server 8050 &
 ```
 so just by typing, let's imagine my IP address is 51.71.73.33, so if port 8050 was used, then that means if you type:
-http://51.71.73.33:8050 in a browser it will open the Pythons inbuilt web app, since that is what is running in my EC2 on Port 8050.
+http://51.71.73.33:8050 in a browser it will open the Pythons inbuilt web app, since that is what is running in my EC2 on Port 8050. Note this is just an example it is not the actual Ip address of my EC2.
 BUT in order for this to work, there are some rules that must be in right place (Security Groups and NACL), that leads to the next Chapter.
